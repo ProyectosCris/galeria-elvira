@@ -1,0 +1,267 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    touch-action: pan-y;
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    overflow-x:hidden;
+
+    font-family:Georgia, serif;
+
+    background:
+    radial-gradient(circle at center,
+    #4b3931,
+    #241b18 70%);
+
+    color:white;
+}
+
+.container{
+    justify-content:center;
+    text-align:center;
+    width:100%;
+}
+
+.title{
+    margin-bottom:50px;
+}
+
+h1{
+    font-size:4rem;
+    margin-bottom:10px;
+}
+
+.title p{
+    font-size:1.2rem;
+    opacity:.9;
+}
+
+.gallery{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:60px;
+}
+.swipe-hint{
+    opacity:.7;
+    font-size:.9rem;
+
+    transition:
+    opacity .5s ease,
+    transform .5s ease;
+}
+
+.swipe-hint.hidden{
+    opacity:0;
+    transform:translateY(10px);
+
+    pointer-events:none;
+}
+
+.arrow{
+    background:none;
+    border:none;
+    color:white;
+    font-size:4rem;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.arrow:hover{
+    transform:scale(1.2);
+}
+
+.easel-container{
+    position:relative;
+}
+
+.frame{
+
+    background:#8b5a2b;
+
+    padding:14px;
+
+    border-radius:4px;
+
+    box-shadow:
+    0 20px 50px rgba(0,0,0,.4);
+
+    overflow:hidden;
+}
+
+#painting{
+    display:block;
+
+    max-width:700px;
+    max-height:55vh;
+
+    width:auto;
+    height:auto;
+
+    object-fit:contain;
+
+    transition:
+    transform .5s ease,
+    opacity .5s ease;
+}
+
+.slide-left{
+    opacity:0;
+    transform:translateX(-150px);
+}
+
+.slide-right{
+    opacity:0;
+    transform:translateX(150px);
+}
+
+.easel{
+    position:absolute;
+    width:100%;
+    top:100%;
+    left:0;
+    height:180px;
+}
+
+.leg{
+    position:absolute;
+
+    width:14px;
+    height:180px;
+
+    background:#6f4522;
+}
+
+.left{
+    left:35%;
+    transform:rotate(18deg);
+}
+
+.right{
+    right:35%;
+    transform:rotate(-18deg);
+}
+
+.support{
+    position:absolute;
+
+    width:120px;
+    height:12px;
+
+    background:#6f4522;
+
+    left:50%;
+    transform:translateX(-50%);
+
+    top:40px;
+}
+
+.lamp{
+    position:absolute;
+
+    top:0;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:80px;
+    height:80px;
+
+    background:#1f1f1f;
+
+    border-radius:0 0 40px 40px;
+
+    z-index:5;
+}
+
+.light{
+    position:absolute;
+
+    top:50px;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:800px;
+    height:800px;
+
+    background:
+    radial-gradient(
+        circle,
+        rgba(255,230,170,.35),
+        transparent 70%
+    );
+
+    pointer-events:none;
+}
+
+/* ==========================
+TELÉFONOS
+========================== */
+
+@media (max-width: 768px){
+
+    h1{
+        font-size:1.8rem;
+        padding:0 20px;
+    }
+
+    .title p{
+        font-size:1rem;
+        padding:0 10px;
+    }
+
+    .gallery{
+        gap:15px;
+    }
+
+    #painting{
+        max-width:85vw;
+        max-height:35vh;
+    }
+
+    .arrow{
+        font-size:2.5rem;
+    }
+
+    .lamp{
+        width:60px;
+        height:60px;
+    }
+
+    .light{
+        width:500px;
+        height:500px;
+    }
+
+    .easel{
+        transform:scale(.7);
+        transform-origin:top center;
+    }
+
+        .title{
+        margin-bottom:25px;
+    }
+
+    h1{
+        line-height:1.1;
+    }
+    .gallery{
+    flex-direction:column;
+    }
+    .arrow{
+    display:none;
+    }
+    .container{
+    padding-top:20px;
+    padding-bottom:100px;
+    }
+}
